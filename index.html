@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Oumoum</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(270deg, #667eea, #764ba2, #6dd5ed);
+      background-size: 600% 600%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .box {
+      text-align: center;
+      background: rgba(255,255,255,0.95);
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      transition: opacity 0.3s;
+    }
+
+    .fade {
+      opacity: 0;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: 0.25s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      position: absolute;
+    }
+
+    .final {
+      font-size: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="box">
+  <h2 id="question">Oumoum, do you like surprises?</h2>
+  <button onclick="next()">Yes</button>
+  <button id="noBtn" onclick="no()">No</button>
+</div>
+
+<audio id="softMusic" src="soft.mp3" preload="auto" loop></audio>
+<audio id="hardMusic" src="hard.mp3" preload="auto"></audio>
+
+<script>
+let questions = [
+  "Oumoum, do you like surprises?",
+  "Do you enjoy spending time with me?",
+  "Do I make you smile sometimes?",
+  "Do you like a little adventure?",
+  "Would you trust me to plan something fun?",
+  "Are you ready for one last question?",
+  "Would you be my date?"
+];
+
+let i = 0;
+
+const soft = document.getElementById("softMusic");
+const hard = document.getElementById("hardMusic");
+
+function next() {
+  const q = document.getElementById("question");
+
+  // ✅ Start soft music on FIRST click
+  if (i === 0) {
+    soft.play().catch(err => console.log(err));
+  }
+
+  q.classList.add("fade");
+
+  setTimeout(() => {
+    i++;
+
+    if (i < questions.length) {
+      q.innerText = questions[i];
+      q.classList.remove("fade");
+    } else {
+      // 🎵 Switch to hard music
+      soft.pause();
+      soft.currentTime = 0;
+
+      hard.currentTime = 0;
+      hard.play().catch(err => console.log(err));
+
+      document.getElementById("box").innerHTML = `
+        <div class="final">
+          I already know your answer 😉<br>
+          Trust me... it'll be worth it.
+        </div>
+      `;
+    }
+
+    if (i === questions.length - 1) {
+      activateMovingNo();
+    }
+
+  }, 300);
+}
+
+function no() {
+  alert("That option doesn’t really work 😄");
+}
+
+function activateMovingNo() {
+  const noBtn = document.getElementById("noBtn");
+
+  document.addEventListener("mousemove", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+}
+</script>
+
+</body>
+</html>
